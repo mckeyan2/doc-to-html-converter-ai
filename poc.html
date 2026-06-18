@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-  <title>doc→html · POC Demo</title>
+  <title>doc→html · AI Smart Rule Builder POC</title>
   <style>
     :root {
       --ink:#1a1a18; --paper:#f7f6f3; --surface:#fff;
@@ -114,35 +114,77 @@
 
     /* ── FOOTER ── */
     footer{background:var(--ink);color:rgba(240,239,233,.5);text-align:center;padding:1.25rem;font-size:.78rem;}
+
+    /* ── SMART RULE BUILDER DEMO ── */
+    .srb-demo-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:1.25rem;margin-bottom:2rem;}
+    @media(max-width:680px){.srb-demo-grid{grid-template-columns:1fr;}}
+    .srb-demo-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+    .srb-demo-header{background:#f0efe9;border-bottom:1px solid var(--border);padding:.6rem 1rem;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:#5a5952;}
+    .srb-demo-body{padding:1rem;}
+    .srb-textarea-poc{width:100%;min-height:140px;border:1px solid var(--border-s);border-radius:6px;padding:.65rem .8rem;font-family:var(--mono);font-size:.78rem;line-height:1.65;resize:vertical;color:var(--ink);background:#fff;outline:none;}
+    .srb-textarea-poc:focus{border-color:#9a9890;}
+    .srb-parse-out{list-style:none;margin-top:.5rem;display:flex;flex-direction:column;gap:4px;}
+    .srb-pi{display:flex;align-items:flex-start;gap:7px;padding:5px 9px;border-radius:5px;font-size:.77rem;border:.5px solid var(--border);}
+    .srb-pi.ok{background:var(--green-bg);border-color:#b7ddc4;}
+    .srb-pi.err{background:#fff0f0;border-color:#f5c0c0;}
+    .srb-pi-icon{flex-shrink:0;font-size:.78rem;line-height:1.7;}
+    .srb-pi-label{flex:1;color:var(--ink);}
+    .srb-pi.ok .srb-pi-label{color:var(--green);}
+    .srb-pi.err .srb-pi-label{color:#9b2c2c;}
+    .srb-pi-raw{font-family:var(--mono);font-size:.7rem;color:#9a9890;}
+    .srb-toggle-row{display:flex;align-items:center;gap:8px;font-size:.78rem;color:#5a5952;margin:.75rem 0 .5rem;cursor:pointer;user-select:none;}
+    .srb-sw{position:relative;display:inline-block;width:30px;height:17px;flex-shrink:0;}
+    .srb-sw input{opacity:0;width:0;height:0;position:absolute;}
+    .srb-sw-slider{position:absolute;top:0;left:0;right:0;bottom:0;background:#ccc9bf;border-radius:17px;transition:background .2s;}
+    .srb-sw-slider::before{content:'';position:absolute;width:11px;height:11px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .2s;}
+    .srb-sw input:checked+.srb-sw-slider{background:var(--ink);}
+    .srb-sw input:checked+.srb-sw-slider::before{transform:translateX(13px);}
+    .srb-before-after{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.75rem;}
+    @media(max-width:680px){.srb-before-after{grid-template-columns:1fr;}}
+    .srb-ba-box{border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+    .srb-ba-header{background:#f0efe9;padding:4px 8px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:#5a5952;border-bottom:1px solid var(--border);}
+    .srb-ba-body{padding:.5rem .75rem;font-family:var(--mono);font-size:.72rem;line-height:1.65;color:var(--ink);min-height:80px;background:var(--surface);white-space:pre-wrap;word-break:break-all;}
+    .srb-ba-body.after{background:#1a1a18;color:#a8d5a2;}
+    .vocab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.5rem;margin-bottom:2rem;}
+    .vocab-chip{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-family:var(--mono);padding:4px 10px;background:#f0efe9;border:1px solid var(--border);border-radius:20px;color:#5a5952;cursor:pointer;transition:background .1s,color .1s,border-color .1s;}
+    .vocab-chip:hover{background:var(--purple-bg);color:var(--purple);border-color:var(--purple);}
+    .run-srb-btn{margin-top:.6rem;width:100%;padding:.6rem;background:var(--purple);color:#fff;border:none;border-radius:6px;font-weight:600;font-size:.82rem;cursor:pointer;transition:opacity .15s;}
+    .run-srb-btn:hover{opacity:.85;}
+    .ai-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:600;background:var(--purple-bg);color:var(--purple);border:.5px solid var(--purple);margin-left:8px;vertical-align:middle;}
   </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-brand">doc<span>→</span>html</div>
-  <span class="nav-tag">POC · Proof of Concept</span>
+  <span class="nav-tag">POC · AI Smart Rule Builder</span>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
-  <h1>Convert Documents to<br><em>Clean Semantic HTML5</em></h1>
-  <p>Upload Word or Excel files, or type directly in the built-in editor — get perfectly structured, style-free HTML every time.</p>
+  <h1>Convert Documents to<br><em>Clean Semantic HTML5</em><br><span style="font-size:clamp(1.1rem,3vw,1.8rem);font-weight:600;opacity:.85">with an AI-style Smart Rule Builder</span></h1>
+  <p>Upload Word or Excel files, or type in the built-in editor — then describe custom conversion rules in plain English. Applied at convert time, 100% in your browser.</p>
   <div class="hero-chips">
     <span class="chip chip-w">📄 .docx Word</span>
     <span class="chip chip-x">📊 .xlsx / .xls / .csv Excel</span>
     <span class="chip chip-e">✏️ Text Editor</span>
+    <span class="chip" style="background:var(--purple-bg);color:var(--purple);border-color:var(--purple)">🧠 Smart Rule Builder</span>
   </div>
 </section>
 
 <!-- HOW IT WORKS -->
 <div class="wrap">
   <div class="section-title">How It Works</div>
-  <div class="section-sub">Three simple steps — entirely in your browser, nothing uploaded to a server.</div>
+  <div class="section-sub">Four simple steps — entirely in your browser, no files uploaded to any server, no external AI calls.</div>
   <div class="steps">
     <div class="step"><div class="step-num">1</div><h3>Choose Input</h3><p>Upload a .docx / .xlsx / .csv file via drag-and-drop, or switch to the built-in rich text editor.</p></div>
-    <div class="step"><div class="step-num">2</div><h3>Auto Convert</h3><p>15 transformation rules run instantly — headings, bold detection, tables, phone links, strikethrough removal, link nesting, URL fixing, syntax repair and more.</p></div>
-    <div class="step"><div class="step-num">3</div><h3>Copy or Download</h3><p>Switch between Preview and HTML code tabs. Copy to clipboard or download as a .txt file.</p></div>
-    <div class="step"><div class="step-num">4</div><h3>Verify with Tests</h3><p>22 automated checks run on every conversion. Download a full HTML test report with line-numbered pass/fixed/fail details.</p></div>
+    <div class="step">
+      <div class="step-num" style="background:var(--purple)">2</div>
+      <h3>Add Smart Rules <span class="ai-badge">✨ AI-style</span></h3>
+      <p>Open the <strong>Smart Rule Builder</strong> and type plain-English instructions — one per line. The browser parses them instantly into transform operations with live ✓/⚠ feedback.</p>
+    </div>
+    <div class="step"><div class="step-num">3</div><h3>Convert</h3><p>15 built-in rules run first (toggle to disable them), then your custom rules apply on top. Or use only your rules for full control.</p></div>
+    <div class="step"><div class="step-num">4</div><h3>Copy, Download &amp; Verify</h3><p>Preview and copy clean HTML. 22 automated checks validate every conversion — download a full test report.</p></div>
   </div>
 
   <!-- LIVE DEMO -->
@@ -178,8 +220,66 @@
     </div>
   </div>
 
+  <!-- SMART RULE BUILDER DEMO -->
+  <div class="section-title">Smart Rule Builder <span class="ai-badge">✨ AI-style · no external calls</span></div>
+  <div class="section-sub">Type plain-English instructions below. Each line is parsed instantly into a transform operation — entirely in your browser, zero network requests.</div>
+
+  <div class="srb-demo-grid">
+    <div class="srb-demo-panel">
+      <div class="srb-demo-header">📝 Your rules in plain English (one per line)</div>
+      <div class="srb-demo-body">
+        <textarea id="poc-srb-input" class="srb-textarea-poc" spellcheck="false">replace "Color" with "Colour"
+convert bold to strong
+remove all h4 headings
+make emails clickable
+add target=_blank to links</textarea>
+        <label class="srb-toggle-row">
+          <span class="srb-sw"><input type="checkbox" id="poc-use-builtins" checked/><span class="srb-sw-slider"></span></span>
+          <span id="poc-toggle-label">Combine with 15 built-in rules</span>
+        </label>
+        <button class="run-srb-btn" onclick="runSrbDemo()">▶ Apply Rules</button>
+      </div>
+    </div>
+    <div class="srb-demo-panel">
+      <div class="srb-demo-header">🔍 Live parse preview</div>
+      <div class="srb-demo-body">
+        <ul class="srb-parse-out" id="poc-parse-out" aria-live="polite"></ul>
+        <div class="srb-before-after" id="poc-ba" style="display:none">
+          <div class="srb-ba-box">
+            <div class="srb-ba-header">Before</div>
+            <div class="srb-ba-body" id="poc-before"></div>
+          </div>
+          <div class="srb-ba-box">
+            <div class="srb-ba-header">After (rules applied)</div>
+            <div class="srb-ba-body after" id="poc-after"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPORTED VOCABULARY -->
+  <div class="section-title" style="font-size:1rem;margin-bottom:.3rem">Supported rule phrasings</div>
+  <div class="section-sub">Click any example to load it into the rule builder above.</div>
+  <div class="vocab-grid" id="poc-vocab">
+    <span class="vocab-chip" onclick="addVocab(this)">replace "X" with "Y"</span>
+    <span class="vocab-chip" onclick="addVocab(this)">change "X" to "Y"</span>
+    <span class="vocab-chip" onclick="addVocab(this)">convert bold to strong</span>
+    <span class="vocab-chip" onclick="addVocab(this)">convert h1 to h2</span>
+    <span class="vocab-chip" onclick="addVocab(this)">remove all h4 headings</span>
+    <span class="vocab-chip" onclick="addVocab(this)">remove all images</span>
+    <span class="vocab-chip" onclick="addVocab(this)">remove all tables</span>
+    <span class="vocab-chip" onclick="addVocab(this)">remove all styles</span>
+    <span class="vocab-chip" onclick="addVocab(this)">remove all classes</span>
+    <span class="vocab-chip" onclick="addVocab(this)">unwrap spans</span>
+    <span class="vocab-chip" onclick="addVocab(this)">make phone numbers clickable</span>
+    <span class="vocab-chip" onclick="addVocab(this)">make emails clickable</span>
+    <span class="vocab-chip" onclick="addVocab(this)">add target=_blank to links</span>
+    <span class="vocab-chip" onclick="addVocab(this)">add class "highlight" to strong</span>
+  </div>
+
   <!-- CONVERSION RULES -->
-  <div class="section-title">Conversion Rules</div>
+  <div class="section-title">Built-in Conversion Rules</div>
   <div class="section-sub">All 15 rules run automatically on every conversion — upload and editor paths are identical.</div>
   <table class="rules-table">
     <thead><tr><th>#</th><th>Rule</th><th>Input</th><th>Output</th></tr></thead>
@@ -273,7 +373,8 @@
   <div class="section-title">Key Features</div>
   <div class="section-sub">Everything you need for clean, production-ready HTML output.</div>
   <div class="features">
-    <div class="feat"><div class="feat-icon">🔒</div><h3>100% Browser-Side</h3><p>No files ever leave your device. All conversion happens locally using Mammoth.js and SheetJS.</p></div>
+    <div class="feat" style="border-color:var(--purple);background:var(--purple-bg)"><div class="feat-icon">🧠</div><h3>Smart Rule Builder</h3><p>Describe conversion rules in plain English — "replace X with Y", "remove all h4 headings", "make emails clickable". No AI API, no external calls, no API key. Runs entirely in your browser.</p></div>
+    <div class="feat"><div class="feat-icon">🔒</div><h3>100% Browser-Side</h3><p>No files ever leave your device. All conversion happens locally using Mammoth.js and SheetJS. The Smart Rule Builder adds zero network calls.</p></div>
     <div class="feat"><div class="feat-icon">✏️</div><h3>Rich Text Editor</h3><p>Full toolbar: headings, bold, italic, underline, lists, alignment, indent, links, and more.</p></div>
     <div class="feat"><div class="feat-icon">📊</div><h3>Excel & CSV Support</h3><p>Every sheet becomes a labelled HTML table. Supports .xlsx, .xls, and .csv formats.</p></div>
     <div class="feat"><div class="feat-icon">🏷️</div><h3>Semantic Tables</h3><p>Bold first rows automatically become <code>&lt;th scope="col"&gt;</code> with proper <code>&lt;thead&gt;</code> and <code>&lt;tbody&gt;</code>.</p></div>
@@ -283,7 +384,7 @@
   </div>
 </div>
 
-<footer>doc→html Converter · POC Demo · Runs entirely in your browser · No server upload</footer>
+<footer>doc→html Converter · AI Smart Rule Builder POC · Runs entirely in your browser · No server upload · No external AI calls · No API key required</footer>
 
 <script>
 /* Demo runner — applies all 15 rules client-side */
@@ -519,6 +620,176 @@ function syntaxHL(s){
     .replace(/="([^"]*)"/g,'="<span class="hl-val">$1</span>"');
 }
 window.addEventListener('DOMContentLoaded', runDemo);
+
+/* ═══════════════════════════════════════════════════════════════════
+   SMART RULE BUILDER — POC demo (self-contained NL parser)
+   Mirrors the logic in index.html window.__parseRules / __applyCustomRules
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Synonym maps ── */
+var POC_TAG_SYN = {
+  'bold':['b','strong'],'strong':['b','strong'],
+  'italic':['i','em'],'em':['i','em'],'emphasis':['i','em'],
+  'underline':['u'],
+  'strikethrough':['s','del'],
+  'heading':['h1','h2','h3','h4','h5','h6'],'headings':['h1','h2','h3','h4','h5','h6'],
+  'link':['a'],'links':['a'],'anchor':['a'],'anchors':['a'],
+  'image':['img'],'images':['img'],'img':['img'],
+  'table':['table'],'tables':['table'],
+  'span':['span'],'spans':['span'],
+  'paragraph':['p'],'paragraphs':['p'],
+  'h1':['h1'],'h2':['h2'],'h3':['h3'],'h4':['h4'],'h5':['h5'],'h6':['h6'],
+  'b':['b'],'i':['i'],'u':['u'],'s':['s'],'del':['del'],
+  'sup':['sup'],'sub':['sub'],'pre':['pre'],'code':['code'],'blockquote':['blockquote'],
+  'li':['li'],'ul':['ul'],'ol':['ol']
+};
+var POC_TAG_TGT = {
+  'bold':'strong','b':'strong','strong':'strong',
+  'italic':'em','i':'em','em':'em','emphasis':'em',
+  'underline':'u','u':'u','strikethrough':'s','s':'s','del':'del',
+  'h1':'h1','h2':'h2','h3':'h3','h4':'h4','h5':'h5','h6':'h6',
+  'link':'a','a':'a','anchor':'a','paragraph':'p','p':'p',
+  'span':'span','pre':'pre','code':'code','blockquote':'blockquote',
+  'li':'li','ul':'ul','ol':'ol'
+};
+function pocSrcTags(w){ w=w.toLowerCase().trim(); return POC_TAG_SYN[w]||(/^h[1-6]$/.test(w)?[w]:null); }
+function pocTgtTag(w){ w=w.toLowerCase().trim(); return POC_TAG_TGT[w]||(/^h[1-6]$/.test(w)?w:null); }
+
+/* ── Intent matchers ── */
+var POC_MATCHERS = [
+  { re:/^(?:replace|change)\s+"([^"]+)"\s+(?:with|to)\s+"([^"]+)"/i,
+    parse:function(m){ return { op:'text-replace', params:{from:m[1],to:m[2]}, label:'Replace "'+m[1]+'" → "'+m[2]+'"' }; },
+    exec:function(html,p){ var e=p.from.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); return html.replace(new RegExp(e,'g'),p.to); } },
+  { re:/^(?:convert|change|turn)\s+(\S+(?:\s+\S+)?)\s+(?:to|into)\s+(\S+)/i,
+    parse:function(m){ var s=pocSrcTags(m[1]),t=pocTgtTag(m[2]); if(!s||!t) return null;
+      return { op:'tag-remap', params:{from:s,to:t}, label:'Map <'+s.join('>, <')+'> → <'+t+'>' }; },
+    exec:function(html,p,root){ p.from.forEach(function(tag){ Array.prototype.slice.call(root.querySelectorAll(tag)).reverse().forEach(function(el){ pocChgTag(el,p.to); }); }); return root.innerHTML; } },
+  { re:/^(?:remove|delete)\s+all\s+(\S+?)(?:\s+(?:tag|tags|element|elements|heading|headings|image|images))*\s*$/i,
+    parse:function(m){ var s=pocSrcTags(m[1]); if(!s) return null;
+      return { op:'remove-tag', params:{tags:s}, label:'Remove all <'+s.join('>, <')+'>' }; },
+    exec:function(html,p,root){ p.tags.forEach(function(tag){ Array.prototype.slice.call(root.querySelectorAll(tag)).forEach(function(el){ el.parentNode&&el.parentNode.removeChild(el); }); }); return root.innerHTML; } },
+  { re:/^unwrap\s+(\S+?)(?:\s+(?:tag|tags|element|elements))*\s*$/i,
+    parse:function(m){ var s=pocSrcTags(m[1]); if(!s) return null;
+      return { op:'unwrap-tag', params:{tags:s}, label:'Unwrap <'+s.join('>, <')+'>' }; },
+    exec:function(html,p,root){ p.tags.forEach(function(tag){ Array.prototype.slice.call(root.querySelectorAll(tag)).reverse().forEach(function(el){ pocUnwrap(el); }); }); return root.innerHTML; } },
+  { re:/^remove\s+all\s+(?:inline\s+)?styles?\s*$/i,
+    parse:function(){ return { op:'strip-style', params:{}, label:'Strip all style= attributes' }; },
+    exec:function(html,p,root){ root.querySelectorAll('[style]').forEach(function(el){ el.removeAttribute('style'); }); return root.innerHTML; } },
+  { re:/^remove\s+all\s+(?:css\s+)?classes?\s*$/i,
+    parse:function(){ return { op:'strip-class', params:{}, label:'Strip all class= attributes' }; },
+    exec:function(html,p,root){ root.querySelectorAll('[class]').forEach(function(el){ el.removeAttribute('class'); }); return root.innerHTML; } },
+  { re:/^add\s+target\s*=\s*_blank\s+to\s+(?:all\s+)?(?:links?|anchors?)\s*$/i,
+    parse:function(){ return { op:'set-attr', params:{}, label:'Add target="_blank" to all <a> links' }; },
+    exec:function(html,p,root){ root.querySelectorAll('a').forEach(function(el){ el.setAttribute('target','_blank'); }); return root.innerHTML; } },
+  { re:/^add\s+class\s+"([^"]+)"\s+to\s+(?:all\s+)?(\S+?)(?:\s+(?:tag|tags|element|elements))*\s*$/i,
+    parse:function(m){ var s=pocSrcTags(m[2]); if(!s) return null;
+      return { op:'add-class', params:{tags:s,cls:m[1]}, label:'Add class "'+m[1]+'" to <'+s.join('>, <')+'>' }; },
+    exec:function(html,p,root){ p.tags.forEach(function(tag){ root.querySelectorAll(tag).forEach(function(el){ el.classList.add(p.cls); }); }); return root.innerHTML; } },
+  { re:/^make\s+(?:all\s+)?(?:phone(?:\s+numbers?)?|tel(?:ephone)?s?)\s+clickable\s*$/i,
+    parse:function(){ return { op:'phone-clickable', params:{}, label:'Wrap phone numbers in tel: links' }; },
+    exec:function(html){ var PR=/(\+?[\d][\d\s.\-()]{6,}[\d])/g,FR=/\bfax\b/i,pts=html.split(/(<a[\s\S]*?<\/a>)/gi);
+      return pts.map(function(p){ if(/^<a[\s\S]*<\/a>$/i.test(p)) return p;
+        return p.replace(/>([\s\S]*?)</g,function(m,t){ return '>'+t.replace(PR,function(ph,_,o,s){ var b=s.slice(Math.max(0,o-60),o),a=s.slice(o+ph.length,o+ph.length+20);
+          if(FR.test(b)||FR.test(a)) return ph; return '<a href="tel:'+ph.replace(/[^\d+]/g,'')+'">'+ph+'</a>'; })+'<'; }); }).join(''); } },
+  { re:/^make\s+(?:all\s+)?(?:email(?:\s+addresses?)?|e-?mails?)\s+clickable\s*$/i,
+    parse:function(){ return { op:'email-clickable', params:{}, label:'Wrap email addresses in mailto: links' }; },
+    exec:function(html){ var ER=/([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g,pts=html.split(/(<a[\s\S]*?<\/a>)/gi);
+      return pts.map(function(p){ if(/^<a[\s\S]*<\/a>$/i.test(p)) return p;
+        return p.replace(/>([\s\S]*?)</g,function(m,t){ return '>'+t.replace(ER,function(e){ return '<a href="mailto:'+e+'">'+e+'</a>'; })+'<'; }); }).join(''); } }
+];
+
+function pocParseRules(text) {
+  var results = [];
+  (text||'').split('\n').forEach(function(line) {
+    var raw = line.trim(); if (!raw) return;
+    for (var i=0; i<POC_MATCHERS.length; i++) {
+      var match = raw.match(POC_MATCHERS[i].re);
+      if (match) { var p = POC_MATCHERS[i].parse(match);
+        if (p) { results.push({ raw:raw, ok:true, op:p.op, params:p.params, label:p.label, _exec:POC_MATCHERS[i].exec }); return; } }
+    }
+    results.push({ raw:raw, ok:false, op:null, params:null, label:null, _exec:null });
+  });
+  return results;
+}
+
+function pocApplyRules(html, rules) {
+  if (!rules||!rules.length) return html;
+  var domR=[],strR=[];
+  rules.forEach(function(r){ if(!r.ok) return;
+    if(r.op==='text-replace'||r.op==='phone-clickable'||r.op==='email-clickable') strR.push(r); else domR.push(r); });
+  if (domR.length) {
+    var doc=new DOMParser().parseFromString('<div id="cr">'+html+'</div>','text/html');
+    var root=doc.getElementById('cr');
+    domR.forEach(function(r){ try{ html=r._exec(html,r.params,root); } catch(e){} });
+    html=root.innerHTML;
+  }
+  strR.forEach(function(r){ try{ html=r._exec(html,r.params); } catch(e){} });
+  return html;
+}
+
+function pocChgTag(el,tag){ var n=el.ownerDocument.createElement(tag); Array.prototype.slice.call(el.attributes).forEach(function(a){n.setAttribute(a.name,a.value);}); while(el.firstChild)n.appendChild(el.firstChild); el.parentNode.replaceChild(n,el); return n; }
+function pocUnwrap(el){ var p=el.parentNode; while(el.firstChild)p.insertBefore(el.firstChild,el); p.removeChild(el); }
+
+/* ── Live parse preview ── */
+function updatePocPreview() {
+  var ta   = document.getElementById('poc-srb-input');
+  var list = document.getElementById('poc-parse-out');
+  if (!ta||!list) return;
+  var rules = pocParseRules(ta.value);
+  list.innerHTML = '';
+  if (!rules.length) { list.innerHTML = '<li class="srb-pi" style="color:#9a9890;font-size:.76rem">Type a rule above to see it parsed here…</li>'; return; }
+  rules.forEach(function(r) {
+    var li=document.createElement('li'); li.className='srb-pi '+(r.ok?'ok':'err');
+    li.innerHTML = '<span class="srb-pi-icon">'+(r.ok?'✓':'⚠')+'</span>'
+      + '<span class="srb-pi-label">'+(r.ok?escForDisplay(r.label):'Not recognised — try a supported phrasing')+'</span>'
+      + (r.ok?'':'<span class="srb-pi-raw">'+escForDisplay(r.raw.slice(0,35))+'</span>');
+    list.appendChild(li);
+  });
+}
+
+var pocDebounce;
+document.addEventListener('DOMContentLoaded', function() {
+  var ta = document.getElementById('poc-srb-input');
+  var tog = document.getElementById('poc-use-builtins');
+  var label = document.getElementById('poc-toggle-label');
+  if (ta) { ta.addEventListener('input', function(){ clearTimeout(pocDebounce); pocDebounce=setTimeout(updatePocPreview,220); }); }
+  if (tog) { tog.addEventListener('change', function(){ label.textContent=tog.checked?'Combine with 15 built-in rules':'Use my rules only (built-ins off)'; }); }
+  updatePocPreview();
+});
+
+/* ── Apply rules demo ── */
+var POC_SAMPLE_INPUT = '<h1>Company Update</h1>\n<p>Contact: info@company.com or call 044-1234567</p>\n<h4>Sub note</h4>\n<p>The product Color is <b>now available</b>.</p>';
+
+function runSrbDemo() {
+  var ta    = document.getElementById('poc-srb-input');
+  var tog   = document.getElementById('poc-use-builtins');
+  var baBx  = document.getElementById('poc-ba');
+  var bef   = document.getElementById('poc-before');
+  var aft   = document.getElementById('poc-after');
+  if (!ta) return;
+  var rules = pocParseRules(ta.value).filter(function(r){ return r.ok; });
+  var html  = POC_SAMPLE_INPUT;
+
+  /* Apply built-in rules (simplified subset matching the main app) */
+  if (tog && tog.checked) { html = applyRules(html); }
+
+  /* Apply custom rules */
+  html = pocApplyRules(html, rules);
+
+  bef.textContent  = POC_SAMPLE_INPUT;
+  aft.textContent  = html;
+  baBx.style.display = 'grid';
+  updatePocPreview();
+}
+
+function addVocab(el) {
+  var ta = document.getElementById('poc-srb-input');
+  if (!ta) return;
+  var text = el.textContent.trim();
+  ta.value = ta.value ? ta.value.trimEnd() + '\n' + text : text;
+  ta.focus();
+  updatePocPreview();
+}
 </script>
 </body>
 </html>

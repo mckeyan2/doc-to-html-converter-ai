@@ -543,6 +543,207 @@ body {
   .ts-detail-grid { grid-template-columns: 1fr; }
   .ts-header    { flex-direction: column; align-items: flex-start; }
 }
+
+/* ═══ SMART RULE BUILDER ═══════════════════════════════════════════ */
+.srb-panel {
+  margin-bottom: 1rem;
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.srb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1.25rem;
+  background: var(--surface-2);
+  border-bottom: 0.5px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  gap: 1rem;
+  transition: background .15s;
+}
+.srb-header:hover { background: var(--border); }
+.srb-header-open { border-bottom-color: var(--border); }
+.srb-header-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.srb-icon {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  background: var(--editor-bg);
+  border: 0.5px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--editor-color);
+  flex-shrink: 0;
+}
+.srb-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.srb-subtitle { font-size: 11px; color: var(--text-3); margin-top: 1px; }
+.srb-header-right { display: flex; align-items: center; gap: 8px; }
+.srb-rule-count {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 0.5px solid var(--border);
+  color: var(--text-3);
+  transition: all .2s;
+}
+.srb-rule-count.has-rules {
+  background: var(--editor-bg);
+  border-color: var(--editor-color);
+  color: var(--editor-color);
+}
+.srb-chevron { color: var(--text-3); transition: transform .25s; flex-shrink: 0; }
+.srb-chevron.open { transform: rotate(180deg); }
+
+.srb-body {
+  display: none;
+  padding: 1rem 1.25rem;
+}
+.srb-body.open { display: block; }
+
+.srb-textarea {
+  width: 100%;
+  min-height: 90px;
+  max-height: 200px;
+  padding: .65rem .85rem;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  resize: vertical;
+  outline: none;
+  transition: border-color .15s;
+  box-sizing: border-box;
+}
+.srb-textarea:focus { border-color: var(--text-2); }
+.srb-textarea::placeholder { color: var(--text-3); font-style: italic; }
+
+.srb-parse-list {
+  list-style: none;
+  margin-top: .5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.srb-parse-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  border: 0.5px solid var(--border);
+  background: var(--surface-2);
+}
+.srb-parse-item.ok  { background: var(--green-bg); border-color: var(--green-border); }
+.srb-parse-item.err { background: var(--red-bg);   border-color: var(--red-border); }
+.srb-parse-icon { flex-shrink: 0; font-size: 12px; line-height: 1.6; }
+.srb-parse-label { color: var(--text); flex: 1; }
+.srb-parse-item.ok  .srb-parse-label { color: var(--green); }
+.srb-parse-item.err .srb-parse-label { color: var(--red); }
+.srb-parse-raw {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-3);
+  flex-shrink: 0;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.srb-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: .85rem;
+  flex-wrap: wrap;
+}
+.srb-toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  user-select: none;
+}
+.srb-toggle {
+  position: relative;
+  display: inline-block;
+  width: 32px; height: 18px;
+  flex-shrink: 0;
+}
+.srb-toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+.srb-slider {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--border-strong);
+  border-radius: 18px;
+  transition: background .2s;
+}
+.srb-slider::before {
+  content: '';
+  position: absolute;
+  width: 12px; height: 12px;
+  left: 3px; top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform .2s;
+}
+.srb-toggle input:checked + .srb-slider { background: var(--accent); }
+.srb-toggle input:checked + .srb-slider::before { transform: translateX(14px); }
+
+.srb-examples {
+  margin-top: .85rem;
+  padding-top: .75rem;
+  border-top: 0.5px solid var(--border);
+}
+.srb-examples-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--text-3);
+  margin-bottom: .5rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.srb-example-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.srb-example-chip {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  padding: 3px 9px;
+  background: var(--surface-2);
+  border: 0.5px solid var(--border-strong);
+  border-radius: 20px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: background .12s, color .12s, border-color .12s;
+}
+.srb-example-chip:hover {
+  background: var(--editor-bg);
+  color: var(--editor-color);
+  border-color: var(--editor-color);
+}
+
+@media (max-width: 600px) {
+  .srb-footer { flex-direction: column; align-items: flex-start; }
+  .srb-parse-raw { display: none; }
+}
   </style>
 </head>
 <body>
@@ -618,6 +819,73 @@ body {
           </svg>
           Text Editor
         </button>
+      </div>
+
+      <!-- ══ SMART RULE BUILDER ══ -->
+      <div class="srb-panel" id="srb-panel">
+        <div class="srb-header" id="srb-toggle" role="button" tabindex="0"
+             aria-expanded="false" aria-controls="srb-body">
+          <div class="srb-header-left">
+            <div class="srb-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M1.5 3.5h11M1.5 7h7.5M1.5 10.5h9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                <circle cx="12" cy="7" r="1.7" stroke="currentColor" stroke-width="1.1"/>
+                <path d="M12 5.3V7" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <div class="srb-title">Smart Rule Builder <span style="font-weight:400;color:var(--editor-color);font-size:11px;margin-left:5px;">AI-powered · runs in your browser</span></div>
+              <div class="srb-subtitle">Describe conversion rules in plain English — applied at convert time</div>
+            </div>
+          </div>
+          <div class="srb-header-right">
+            <span class="srb-rule-count" id="srb-count">No rules</span>
+            <svg class="srb-chevron" id="srb-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="srb-body" id="srb-body">
+          <textarea
+            id="srb-input"
+            class="srb-textarea"
+            placeholder="One rule per line, e.g.:&#10;replace &quot;Color&quot; with &quot;Colour&quot;&#10;convert bold to strong&#10;remove all h4 headings&#10;make emails clickable&#10;remove all styles"
+            spellcheck="false"
+            aria-label="Conversion rules in plain English"
+          ></textarea>
+          <ul class="srb-parse-list" id="srb-parse-list" aria-live="polite"></ul>
+          <div class="srb-footer">
+            <label class="srb-toggle-wrap" title="ON: your rules run after the 15 built-in rules. OFF: only your rules apply.">
+              <span class="srb-toggle">
+                <input type="checkbox" id="srb-use-builtins" checked aria-label="Combine with built-in rules" />
+                <span class="srb-slider"></span>
+              </span>
+              <span id="srb-toggle-label">Combine with built-in rules</span>
+            </label>
+            <button class="btn btn-ghost btn-sm" id="srb-clear-btn" type="button">Clear rules</button>
+          </div>
+          <div class="srb-examples">
+            <div class="srb-examples-title" aria-label="Supported phrasings">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M5 1a4 4 0 100 8A4 4 0 005 1z" stroke="currentColor" stroke-width="1"/><path d="M5 4.5v2" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><circle cx="5" cy="3.3" r=".5" fill="currentColor"/></svg>
+              Supported phrasings — click to insert
+            </div>
+            <div class="srb-example-list" id="srb-example-list">
+              <span class="srb-example-chip" tabindex="0">replace "X" with "Y"</span>
+              <span class="srb-example-chip" tabindex="0">convert bold to strong</span>
+              <span class="srb-example-chip" tabindex="0">convert h1 to h2</span>
+              <span class="srb-example-chip" tabindex="0">remove all h4 headings</span>
+              <span class="srb-example-chip" tabindex="0">remove all images</span>
+              <span class="srb-example-chip" tabindex="0">remove all tables</span>
+              <span class="srb-example-chip" tabindex="0">remove all styles</span>
+              <span class="srb-example-chip" tabindex="0">remove all classes</span>
+              <span class="srb-example-chip" tabindex="0">unwrap spans</span>
+              <span class="srb-example-chip" tabindex="0">make phone numbers clickable</span>
+              <span class="srb-example-chip" tabindex="0">make emails clickable</span>
+              <span class="srb-example-chip" tabindex="0">add target=_blank to links</span>
+              <span class="srb-example-chip" tabindex="0">add class "highlight" to strong</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- ══ UPLOAD PANEL ══ -->
@@ -974,28 +1242,42 @@ body {
     }
 
     /* ── Public transform ── */
-    global.__transform = function transformHtml(html){
-      var doc=new DOMParser().parseFromString('<div id="__r">'+html+'</div>','text/html');
-      var root=doc.getElementById('__r');
-      rule1_headings(root);
-      rule4_bToStrong(root);
-      rule5_iEmToStrong(root);
-      rule6_removeU(root);
-      ruleD_removeStrikethrough(root);
-      ruleA_noStrongInHeadings(root);
-      ruleB_tableScope(root);
-      ruleC_mergeConsecutiveStrong(root);
-      ruleE_strongWrapsAnchor(root);
-      var s=root.innerHTML;
-      s=s.replace(/<xml[\s\S]*?<\/xml>/gi,'');
-      s=s.replace(/<!--\[if[\s\S]*?<!\[endif\]-->/gi,'');
-      s=rule3_supSubEntities(s);
-      s=rule2_phoneTel(s);
-      s=ruleF_fixFileUrls(s);
-      s=rule8_symbolEntities(s);
-      s=rule10_bluecard(s);
-      s=rule11_removeNbsp(s);
-      return s;
+    global.__transform = function transformHtml(html, opts){
+      /* opts = { useBuiltins: bool, customRules: array }
+         Defaults: useBuiltins=true, customRules=[]
+         Called without opts → identical to original behaviour (back-compat). */
+      var useBuiltins = !opts || opts.useBuiltins !== false;
+      var customRules = (opts && opts.customRules) ? opts.customRules : [];
+
+      if (useBuiltins) {
+        var doc=new DOMParser().parseFromString('<div id="__r">'+html+'</div>','text/html');
+        var root=doc.getElementById('__r');
+        rule1_headings(root);
+        rule4_bToStrong(root);
+        rule5_iEmToStrong(root);
+        rule6_removeU(root);
+        ruleD_removeStrikethrough(root);
+        ruleA_noStrongInHeadings(root);
+        ruleB_tableScope(root);
+        ruleC_mergeConsecutiveStrong(root);
+        ruleE_strongWrapsAnchor(root);
+        var s=root.innerHTML;
+        s=s.replace(/<xml[\s\S]*?<\/xml>/gi,'');
+        s=s.replace(/<!--\[if[\s\S]*?<!\[endif\]-->/gi,'');
+        s=rule3_supSubEntities(s);
+        s=rule2_phoneTel(s);
+        s=ruleF_fixFileUrls(s);
+        s=rule8_symbolEntities(s);
+        s=rule10_bluecard(s);
+        s=rule11_removeNbsp(s);
+        html=s;
+      }
+
+      if (customRules.length && window.__applyCustomRules) {
+        html = window.__applyCustomRules(html, customRules);
+      }
+
+      return html;
     };
 
     /* ── Public sanitize ── */
@@ -1085,6 +1367,333 @@ body {
 
   <script>
   /* ═══════════════════════════════════════════════════════════════════
+     SMART RULE ENGINE  (plain-English → DOM transforms, 100% browser-side)
+     No external calls. No API key. No data leaves your device.
+     ═══════════════════════════════════════════════════════════════════ */
+  (function (global) {
+    'use strict';
+
+    /* ── Tiny DOM helpers (self-contained so this block is independent) ── */
+    function _changeTag(el, tag) {
+      var n = el.ownerDocument.createElement(tag);
+      Array.prototype.slice.call(el.attributes).forEach(function (a) { n.setAttribute(a.name, a.value); });
+      while (el.firstChild) n.appendChild(el.firstChild);
+      el.parentNode.replaceChild(n, el);
+      return n;
+    }
+    function _unwrap(el) {
+      var p = el.parentNode;
+      while (el.firstChild) p.insertBefore(el.firstChild, el);
+      p.removeChild(el);
+    }
+
+    /* ── Synonym maps: plain-English word → array of HTML tag names ── */
+    var TAG_SYNONYMS = {
+      'bold':['b','strong'],'strong':['b','strong'],
+      'italic':['i','em'],'em':['i','em'],'emphasis':['i','em'],
+      'underline':['u'],
+      'strikethrough':['s','del','strike'],
+      'heading':['h1','h2','h3','h4','h5','h6'],'headings':['h1','h2','h3','h4','h5','h6'],
+      'link':['a'],'links':['a'],'anchor':['a'],'anchors':['a'],
+      'image':['img'],'images':['img'],'img':['img'],
+      'table':['table'],'tables':['table'],
+      'span':['span'],'spans':['span'],
+      'paragraph':['p'],'paragraphs':['p'],
+      'h1':['h1'],'h2':['h2'],'h3':['h3'],'h4':['h4'],'h5':['h5'],'h6':['h6'],
+      'b':['b'],'i':['i'],'u':['u'],'s':['s'],'del':['del'],
+      'sup':['sup'],'sub':['sub'],
+      'pre':['pre'],'code':['code'],
+      'blockquote':['blockquote'],
+      'li':['li'],'ul':['ul'],'ol':['ol']
+    };
+
+    /* Map a plain-English word to a single target tag name */
+    var TAG_TARGETS = {
+      'bold':'strong','b':'strong','strong':'strong',
+      'italic':'em','i':'em','em':'em','emphasis':'em',
+      'underline':'u','u':'u',
+      'strikethrough':'s','s':'s','del':'del',
+      'h1':'h1','h2':'h2','h3':'h3','h4':'h4','h5':'h5','h6':'h6',
+      'heading 1':'h1','heading 2':'h2','heading 3':'h3','heading 4':'h4','heading 5':'h5','heading 6':'h6',
+      'link':'a','a':'a','anchor':'a',
+      'paragraph':'p','p':'p',
+      'span':'span',
+      'pre':'pre','code':'code',
+      'blockquote':'blockquote',
+      'li':'li','ul':'ul','ol':'ol'
+    };
+
+    function resolveSrcTags(word) {
+      var w = word.toLowerCase().trim();
+      return TAG_SYNONYMS[w] || (/^h[1-6]$/.test(w) ? [w] : null);
+    }
+    function resolveTargetTag(word) {
+      var w = word.toLowerCase().trim();
+      return TAG_TARGETS[w] || (/^h[1-6]$/.test(w) ? w : null);
+    }
+
+    /* ── Intent matchers — ordered most-specific first ── */
+    var MATCHERS = [
+
+      /* replace "X" with "Y"  |  change "X" to "Y" */
+      {
+        re: /^(?:replace|change)\s+"([^"]+)"\s+(?:with|to)\s+"([^"]+)"/i,
+        parse: function (m) {
+          return {
+            op: 'text-replace',
+            params: { from: m[1], to: m[2] },
+            label: 'Replace “' + m[1] + '” → “' + m[2] + '”'
+          };
+        },
+        exec: function (html, p) {
+          var esc = p.from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          return html.replace(new RegExp(esc, 'g'), p.to);
+        }
+      },
+
+      /* convert/change/turn <A> to/into <B> */
+      {
+        re: /^(?:convert|change|turn)\s+(\S+(?:\s+\S+)?)\s+(?:to|into)\s+(\S+)/i,
+        parse: function (m) {
+          var srcs = resolveSrcTags(m[1]);
+          var tgt  = resolveTargetTag(m[2]);
+          if (!srcs || !tgt) return null;
+          return {
+            op: 'tag-remap',
+            params: { from: srcs, to: tgt },
+            label: 'Map <' + srcs.join('>, <') + '> → <' + tgt + '>'
+          };
+        },
+        exec: function (html, p, root) {
+          p.from.forEach(function (tag) {
+            /* querySelectorAll on a live NodeList — reverse so DOM mutations don't skip nodes */
+            var els = Array.prototype.slice.call(root.querySelectorAll(tag)).reverse();
+            els.forEach(function (el) { _changeTag(el, p.to); });
+          });
+          return root.innerHTML;
+        }
+      },
+
+      /* remove all <tag> / delete all <tag> */
+      {
+        re: /^(?:remove|delete)\s+all\s+(\S+?)(?:\s+(?:tag|tags|element|elements|heading|headings|image|images))*\s*$/i,
+        parse: function (m) {
+          var tags = resolveSrcTags(m[1]);
+          if (!tags) return null;
+          return {
+            op: 'remove-tag',
+            params: { tags: tags },
+            label: 'Remove all <' + tags.join('>, <') + '> (with content)'
+          };
+        },
+        exec: function (html, p, root) {
+          p.tags.forEach(function (tag) {
+            var els = Array.prototype.slice.call(root.querySelectorAll(tag));
+            els.forEach(function (el) { el.parentNode && el.parentNode.removeChild(el); });
+          });
+          return root.innerHTML;
+        }
+      },
+
+      /* unwrap <tag> */
+      {
+        re: /^unwrap\s+(\S+?)(?:\s+(?:tag|tags|element|elements))*\s*$/i,
+        parse: function (m) {
+          var tags = resolveSrcTags(m[1]);
+          if (!tags) return null;
+          return {
+            op: 'unwrap-tag',
+            params: { tags: tags },
+            label: 'Unwrap <' + tags.join('>, <') + '> (keep inner content)'
+          };
+        },
+        exec: function (html, p, root) {
+          p.tags.forEach(function (tag) {
+            /* reverse so inner unwraps happen before outer ones */
+            var els = Array.prototype.slice.call(root.querySelectorAll(tag)).reverse();
+            els.forEach(function (el) { _unwrap(el); });
+          });
+          return root.innerHTML;
+        }
+      },
+
+      /* remove all styles */
+      {
+        re: /^remove\s+all\s+(?:inline\s+)?styles?\s*$/i,
+        parse: function () {
+          return { op: 'strip-style', params: {}, label: 'Strip all style= attributes' };
+        },
+        exec: function (html, p, root) {
+          root.querySelectorAll('[style]').forEach(function (el) { el.removeAttribute('style'); });
+          return root.innerHTML;
+        }
+      },
+
+      /* remove all classes */
+      {
+        re: /^remove\s+all\s+(?:css\s+)?classes?\s*$/i,
+        parse: function () {
+          return { op: 'strip-class', params: {}, label: 'Strip all class= attributes' };
+        },
+        exec: function (html, p, root) {
+          root.querySelectorAll('[class]').forEach(function (el) { el.removeAttribute('class'); });
+          return root.innerHTML;
+        }
+      },
+
+      /* add target=_blank to links */
+      {
+        re: /^add\s+target\s*=\s*_blank\s+to\s+(?:all\s+)?(?:links?|anchors?|a\s+tags?)\s*$/i,
+        parse: function () {
+          return {
+            op: 'set-attr',
+            params: { tag: 'a', attr: 'target', value: '_blank' },
+            label: 'Add target="_blank" to all <a> links'
+          };
+        },
+        exec: function (html, p, root) {
+          root.querySelectorAll('a').forEach(function (el) { el.setAttribute('target', '_blank'); });
+          return root.innerHTML;
+        }
+      },
+
+      /* add class "X" to <tag> */
+      {
+        re: /^add\s+class\s+"([^"]+)"\s+to\s+(?:all\s+)?(\S+?)(?:\s+(?:tag|tags|element|elements))*\s*$/i,
+        parse: function (m) {
+          var tags = resolveSrcTags(m[2]);
+          if (!tags) return null;
+          return {
+            op: 'add-class',
+            params: { tags: tags, cls: m[1] },
+            label: 'Add class "' + m[1] + '" to <' + tags.join('>, <') + '>'
+          };
+        },
+        exec: function (html, p, root) {
+          p.tags.forEach(function (tag) {
+            root.querySelectorAll(tag).forEach(function (el) { el.classList.add(p.cls); });
+          });
+          return root.innerHTML;
+        }
+      },
+
+      /* make phone numbers clickable */
+      {
+        re: /^make\s+(?:all\s+)?(?:phone(?:\s+numbers?)?|tel(?:ephone)?s?)\s+clickable\s*$/i,
+        parse: function () {
+          return { op: 'phone-clickable', params: {}, label: 'Wrap phone numbers in tel: links' };
+        },
+        exec: function (html) {
+          var PHONE_RE = /(\+?[\d][\d\s.\-()]{6,}[\d])/g;
+          var FAX_RE   = /\bfax\b/i;
+          var parts = html.split(/(<a[\s\S]*?<\/a>)/gi);
+          return parts.map(function (part) {
+            if (/^<a[\s\S]*<\/a>$/i.test(part)) return part;
+            return part.replace(/>([\s\S]*?)</g, function (m, text) {
+              var r = text.replace(PHONE_RE, function (ph, _m, offset, str) {
+                var before = str.slice(Math.max(0, offset - 60), offset);
+                var after  = str.slice(offset + ph.length, offset + ph.length + 20);
+                if (FAX_RE.test(before) || FAX_RE.test(after)) return ph;
+                return '<a href="tel:' + ph.replace(/[^\d+]/g, '') + '">' + ph + '</a>';
+              });
+              return '>' + r + '<';
+            });
+          }).join('');
+        }
+      },
+
+      /* make emails clickable */
+      {
+        re: /^make\s+(?:all\s+)?(?:email(?:\s+addresses?)?|e-?mails?)\s+clickable\s*$/i,
+        parse: function () {
+          return { op: 'email-clickable', params: {}, label: 'Wrap email addresses in mailto: links' };
+        },
+        exec: function (html) {
+          var EMAIL_RE = /([a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,})/g;
+          var parts = html.split(/(<a[\s\S]*?<\/a>)/gi);
+          return parts.map(function (part) {
+            if (/^<a[\s\S]*<\/a>$/i.test(part)) return part;
+            return part.replace(/>([\s\S]*?)</g, function (m, text) {
+              return '>' + text.replace(EMAIL_RE, function (email) {
+                return '<a href="mailto:' + email + '">' + email + '</a>';
+              }) + '<';
+            });
+          }).join('');
+        }
+      }
+
+    ]; /* end MATCHERS */
+
+    /* ── Parse a multi-line plain-English string into an array of rule objects ──
+       Each rule: { raw, ok, op, params, label, _exec }
+       Rules with ok:false are flagged in the UI and silently skipped at exec time.
+    ── */
+    global.__parseRules = function parseRules(text) {
+      var lines = (text || '').split('\n');
+      var results = [];
+      lines.forEach(function (line) {
+        var raw = line.trim();
+        if (!raw) return;
+        for (var i = 0; i < MATCHERS.length; i++) {
+          var matcher = MATCHERS[i];
+          var m = raw.match(matcher.re);
+          if (m) {
+            var parsed = matcher.parse(m);
+            if (parsed) {
+              results.push({
+                raw: raw, ok: true,
+                op: parsed.op, params: parsed.params, label: parsed.label,
+                _exec: matcher.exec
+              });
+              return;
+            }
+          }
+        }
+        results.push({ raw: raw, ok: false, op: null, params: null, label: null, _exec: null });
+      });
+      return results;
+    };
+
+    /* ── Apply compiled rules to an HTML string ── */
+    global.__applyCustomRules = function applyCustomRules(html, rules) {
+      if (!rules || !rules.length) return html;
+
+      /* Separate DOM-level ops from pure string ops */
+      var domRules = [], strRules = [];
+      rules.forEach(function (r) {
+        if (!r.ok) return;
+        if (r.op === 'text-replace' || r.op === 'phone-clickable' || r.op === 'email-clickable') {
+          strRules.push(r);
+        } else {
+          domRules.push(r);
+        }
+      });
+
+      /* DOM pass: parse once, run all DOM rules, serialize back */
+      if (domRules.length) {
+        var doc  = new DOMParser().parseFromString('<div id="__cr">' + html + '</div>', 'text/html');
+        var root = doc.getElementById('__cr');
+        domRules.forEach(function (r) {
+          try { html = r._exec(html, r.params, root); }
+          catch (e) { /* skip broken rules silently */ }
+        });
+        html = root.innerHTML;
+      }
+
+      /* String pass */
+      strRules.forEach(function (r) {
+        try { html = r._exec(html, r.params); }
+        catch (e) { /* skip */ }
+      });
+
+      return html;
+    };
+
+  }(window));
+  </script>
+
+  <script>
+  /* ═══════════════════════════════════════════════════════════════════
      CONVERTER  (app.js logic, uses window.__transform / __sanitize / __indent)
      ═══════════════════════════════════════════════════════════════════ */
   (function () {
@@ -1115,6 +1724,137 @@ body {
     var modeEditor    = document.getElementById('mode-editor');
 
     var state = { htmlSource: '', baseName: 'output' };
+
+    /* ── Smart Rule Builder state helper ── */
+    function getRuleState() {
+      var ta     = document.getElementById('srb-input');
+      var toggle = document.getElementById('srb-use-builtins');
+      var text   = ta ? ta.value : '';
+      var rules  = window.__parseRules ? window.__parseRules(text) : [];
+      /* Persist to localStorage so rules survive a page refresh */
+      try { localStorage.setItem('srb-rules', text); } catch (e) { /* private browsing */ }
+      return {
+        useBuiltins: toggle ? toggle.checked : true,
+        customRules: rules.filter(function (r) { return r.ok; })
+      };
+    }
+
+    /* ── Smart Rule Builder UI ── */
+    (function () {
+      var srbToggle   = document.getElementById('srb-toggle');
+      var srbChevron  = document.getElementById('srb-chevron');
+      var srbBody     = document.getElementById('srb-body');
+      var srbHeader   = srbToggle;
+      var srbInput    = document.getElementById('srb-input');
+      var srbList     = document.getElementById('srb-parse-list');
+      var srbCount    = document.getElementById('srb-count');
+      var srbBuiltins = document.getElementById('srb-use-builtins');
+      var srbClearBtn = document.getElementById('srb-clear-btn');
+      var srbLabel    = document.getElementById('srb-toggle-label');
+      var exampleList = document.getElementById('srb-example-list');
+
+      /* Restore persisted rules */
+      try {
+        var saved = localStorage.getItem('srb-rules');
+        if (saved) { srbInput.value = saved; }
+      } catch (e) { /* private browsing */ }
+
+      /* Open / close panel */
+      function openPanel() {
+        srbBody.classList.add('open');
+        srbChevron.classList.add('open');
+        srbHeader.setAttribute('aria-expanded', 'true');
+        srbHeader.classList.add('srb-header-open');
+      }
+      function closePanel() {
+        srbBody.classList.remove('open');
+        srbChevron.classList.remove('open');
+        srbHeader.setAttribute('aria-expanded', 'false');
+        srbHeader.classList.remove('srb-header-open');
+      }
+
+      /* Open panel by default if saved rules exist */
+      if (srbInput.value.trim()) { openPanel(); }
+
+      srbToggle.addEventListener('click', function () {
+        srbBody.classList.contains('open') ? closePanel() : openPanel();
+      });
+      srbToggle.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); srbToggle.click(); }
+      });
+
+      /* Live parse preview */
+      function updateParsePreview() {
+        var text  = srbInput.value;
+        var rules = window.__parseRules ? window.__parseRules(text) : [];
+        var ok    = rules.filter(function (r) { return r.ok; }).length;
+
+        /* Count badge */
+        srbCount.textContent = ok === 0 ? 'No rules' : ok === 1 ? '1 rule' : ok + ' rules';
+        srbCount.classList.toggle('has-rules', ok > 0);
+
+        /* Parse list */
+        srbList.innerHTML = '';
+        rules.forEach(function (r) {
+          var li = document.createElement('li');
+          li.className = 'srb-parse-item ' + (r.ok ? 'ok' : 'err');
+          var icon  = r.ok ? '✓' : '⚠';
+          var label = r.ok ? r.label : 'Not recognised — check spelling or try a supported phrasing below';
+          li.innerHTML =
+            '<span class="srb-parse-icon">' + icon + '</span>' +
+            '<span class="srb-parse-label">' + escStr(label) + '</span>' +
+            (r.ok ? '' : '<span class="srb-parse-raw">' + escStr(r.raw.slice(0, 40)) + '</span>');
+          srbList.appendChild(li);
+        });
+      }
+
+      function escStr(s) {
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+
+      var debounceTimer;
+      srbInput.addEventListener('input', function () {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(updateParsePreview, 250);
+      });
+
+      /* Toggle label */
+      srbBuiltins.addEventListener('change', function () {
+        srbLabel.textContent = srbBuiltins.checked
+          ? 'Combine with built-in rules'
+          : 'Use my rules only (built-ins off)';
+      });
+
+      /* Clear button */
+      srbClearBtn.addEventListener('click', function () {
+        srbInput.value = '';
+        updateParsePreview();
+        try { localStorage.removeItem('srb-rules'); } catch (e) { /* */ }
+      });
+
+      /* Example chips: click or Enter to append to textarea */
+      if (exampleList) {
+        exampleList.addEventListener('click', function (e) {
+          var chip = e.target.closest('.srb-example-chip');
+          if (!chip) return;
+          var text = chip.textContent.trim();
+          var cur  = srbInput.value;
+          srbInput.value = cur ? cur.trimEnd() + '\n' + text : text;
+          srbInput.focus();
+          updateParsePreview();
+          if (!srbBody.classList.contains('open')) { openPanel(); }
+        });
+        exampleList.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            var chip = e.target.closest('.srb-example-chip');
+            if (chip) { e.preventDefault(); chip.click(); }
+          }
+        });
+      }
+
+      /* Initial render if saved rules were restored */
+      updateParsePreview();
+    })();
 
     modeUploadBtn.addEventListener('click', function () {
       modeUploadBtn.classList.add('active'); modeEditorBtn.classList.remove('active');
@@ -1177,7 +1917,7 @@ body {
       }
       editorStatus.classList.add('hidden');
       var sanitized   = window.__sanitize(raw);
-      var transformed = window.__transform(sanitized);
+      var transformed = window.__transform(sanitized, getRuleState());
       var indented    = window.__indent(transformed);
       state.htmlSource = indented; state.baseName = 'editor-output';
       fileLabel.textContent = 'Text Editor';
@@ -1202,7 +1942,7 @@ body {
       reader.onload = function (e) {
         mammoth.convertToHtml({ arrayBuffer: e.target.result })
           .then(function (result) {
-            var transformed = window.__transform(result.value);
+            var transformed = window.__transform(result.value, getRuleState());
             var indented    = window.__indent(transformed);
             state.htmlSource = indented; fileLabel.textContent = file.name;
             previewPane.innerHTML = transformed; codePane.textContent = indented;
@@ -1236,6 +1976,8 @@ body {
             html += '  </tbody>\n</table>\n\n';
           });
           html = html.trim();
+          html = window.__transform(html, getRuleState());
+          html = window.__indent(html);
           state.htmlSource = html; fileLabel.textContent = file.name;
           previewPane.innerHTML = html; codePane.textContent = html;
           activateTab('preview'); resultPanel.classList.remove('hidden');
